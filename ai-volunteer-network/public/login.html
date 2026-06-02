@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#050510">
+    <title>Войти — AI Network</title>
+    <style>
+        :root {
+            --bg: #050510;
+            --surface: rgba(15, 15, 40, 0.9);
+            --accent: #6366f1;
+            --text: #e2e8f0;
+            --text2: #94a3b8;
+            --border: rgba(99, 102, 241, 0.2);
+            --radius: 20px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Фон */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: 
+                radial-gradient(ellipse at 30% 50%, rgba(99, 102, 241, 0.1), transparent 50%),
+                radial-gradient(ellipse at 70% 30%, rgba(139, 92, 246, 0.08), transparent 50%);
+            z-index: -1;
+        }
+

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://ai-network.onrender.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self' https://ai-network.onrender.com wss://ai-network.onrender.com; img-src 'self' data: https:">
+    <title>AI Network — Десктоп</title>
+    <style>
+        :root {
+            --bg: #050510;
+            --surface: rgba(15, 15, 40, 0.9);
+            --accent: #6366f1;
+            --green: #10b981;
+            --text: #e2e8f0;
+            --text2: #94a3b8;
+            --border: rgba(99, 102, 241, 0.2);
+            --radius: 16px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            -webkit-app-region: drag;
+            user-select: none;
+        }
+
+        .titlebar {
+            height: 36px;
+            background: rgba(0, 0, 0, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .titlebar-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text2);
+            letter-spacing: 0.5px;
+        }
+
+        .titlebar-status {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+        }
+
+        .status-dot {
+            width: 7px; height: 7px;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        .status-dot.online { background: var(--green); }
+        .status-dot.offline { background: #ef4444; animation: none; }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            text-align: center;
+            -webkit-app-region: no-drag;
+        }
+
+        .logo-animation {
+            font-size: 80px;
+            animation: floatBrain 3s ease-in-out infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes floatBrain {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-15px) scale(1.05); }
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 24px 0;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .stat-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 16px;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent), #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 10px;
+            color: var(--text2);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .controls {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .btn {
+            padding: 10px 24px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: inherit;
+            letter-spacing: -0.2px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        .btn-secondary:hover {
+            border-color: rgba(99, 102, 241, 0.5);
+        }
+
+        .cpu-slider-container {
+            width: 100%;
+            max-width: 400px;
+            margin: 20px 0;
+        }
+
+        .cpu-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--text2);
+            margin-bottom: 8px;
+        }
+
+        input[type="range"] {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 6px;
+            background: var(--surface);
+            border-radius: 3px;
+            outline: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 22px;
+            height: 22px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid var(--bg);
+        }
+
+        .footer-bar {
+            height: 28px;
+            background: rgba(0, 0, 0, 0.3);
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 12px;
+            font-size: 10px;
+            color: var(--text2);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Тайтлбар -->
+    <div class="titlebar">
+        <span class="titlebar-title">🧠 AI Network</span>
+        <span class="titlebar-status">
+            <span class="status-dot online" id="statusDot"></span>
+            <span id="statusText">Подключено</span>
+        </span>
+    </div>
+
+    <!-- Основной контент -->
+    <div class="main-content">
+        <div class="logo-animation">🧠</div>
+        <h1 style="font-size: 28px; font-weight: 800; letter-spacing: -1px;">AI Network</h1>
+        <p style="color: var(--text2); font-size: 14px; margin-top: 8px;">
+            Ваш компьютер помогает науке
+        </p>
+
+        <div class="stats-grid">
+            <div class="stat-box">
+                <div class="stat-value" id="points">0</div>
+                <div class="stat-label">Баллов</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value" id="tasks">0</div>
+                <div class="stat-label">Задач</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value" id="uptime">0</div>
+                <div class="stat-label">Секунд</div>
+            </div>
+        </div>
+
+        <div class="cpu-slider-container">
+            <div class="cpu-label">
+                <span>Загрузка CPU</span>
+                <span id="cpuValue">50%</span>
+            </div>
+            <input type="range" min="5" max="90" value="50" id="cpuSlider">
+        </div>
+
+        <div class="controls">
+            <button class="btn btn-primary" id="btnToggle" onclick="toggleComputing()">
+                ▶ Начать вычисления
+            </button>
+            <button class="btn btn-secondary" onclick="openWebApp()">
+                🌐 Веб-версия
+            </button>
+        </div>
+    </div>
+
+    <!-- Футер -->
+    <div class="footer-bar">
+        <span id="workerId">ID: ...</span>
+        <span>v2.0.0</span>
+    </div>
+
+    <script>
+        // ========== Переменные ==========
+        let isRunning = false;
+        let cpuLimit = 50;
+        
+        // ========== API ==========
+        const api = window.electronAPI;
+
+        // ========== Инициализация ==========
+        async function init() {
+            const config = await api.getConfig();
+            
+            document.getElementById('points').textContent = config.totalPoints || 0;
+            document.getElementById('tasks').textContent = config.tasksCompleted || 0;
+            document.getElementById('uptime').textContent = config.totalUptime || 0;
+            document.getElementById('cpuSlider').value = config.cpuLimit || 50;
+            document.getElementById('cpuValue').textContent = (config.cpuLimit || 50) + '%';
+            document.getElementById('workerId').textContent = 'ID: ' + (config.workerId || '???').slice(0, 8);
+            cpuLimit = config.cpuLimit || 50;
+        }
+
+        // ========== Слушатели от главного процесса ==========
+        api.onConfigLoad((config) => {
+            document.getElementById('points').textContent = config.totalPoints || 0;
+            document.getElementById('tasks').textContent = config.tasksCompleted || 0;
+            document.getElementById('uptime').textContent = config.totalUptime || 0;
+            document.getElementById('cpuSlider').value = config.cpuLimit || 50;
+            document.getElementById('cpuValue').textContent = (config.cpuLimit || 50) + '%';
+            document.getElementById('workerId').textContent = 'ID: ' + (config.workerId || '???').slice(0, 8);
+        });
+
+        api.onComputingUpdate((data) => {
+            document.getElementById('uptime').textContent = data.uptime;
+            
+            // Имитация выполнения задачи
+            if (Math.random() < 0.3) {
+                const points = Math.floor(Math.random() * 90) + 10;
+                api.taskCompleted({ points }).then((result) => {
+                    document.getElementById('points').textContent = result.totalPoints;
+                    document.getElementById('tasks').textContent = result.tasksCompleted;
+                });
+            }
+        });
+
+        api.onComputingStopped(() => {
+            isRunning = false;
+            updateButtonState();
+        });
+
+        // ========== Управление ==========
+        function toggleComputing() {
+            isRunning = !isRunning;
+            updateButtonState();
+        }
+
+        function updateButtonState() {
+            const btn = document.getElementById('btnToggle');
+            const dot = document.getElementById('statusDot');
+            const text = document.getElementById('statusText');
+            
+            if (isRunning) {
+                btn.textContent = '⏸ Приостановить';
+                btn.className = 'btn btn-secondary';
+                dot.className = 'status-dot online';
+                text.textContent = 'Активно';
+            } else {
+                btn.textContent = '▶ Начать вычисления';
+                btn.className = 'btn btn-primary';
+                dot.className = 'status-dot offline';
+                text.textContent = 'Остановлено';
+            }
+        }
+
+        function openWebApp() {
+            api.openExternal('https://ai-network.onrender.com/app');
+        }
+
+        // ========== Слайдер CPU ==========
+        document.getElementById('cpuSlider').addEventListener('input', (e) => {
+            cpuLimit = parseInt(e.target.value);
+            document.getElementById('cpuValue').textContent = cpuLimit + '%';
+            api.setConfig({ cpuLimit });
+        });
+
+        // ========== Запуск ==========
+        init();
+        updateButtonState();
+    </script>
+</body>
+</html>

@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#050510">
+    <meta name="description" content="AI Volunteer Network — добровольная сеть распределённых вычислений. Помогайте науке неиспользуемыми ресурсами ПК.">
+    <meta property="og:title" content="AI Volunteer Network">
+    <meta property="og:description" content="Добровольная сеть распределённых вычислений для AI">
+    <meta property="og:image" content="https://ai-network.onrender.com/og-image.png">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧠</text></svg>">
+    <title>🧠 AI Network — Распределённый ИИ</title>
+    <style>
+        :root {
+            --bg: #050510;
+            --surface: rgba(15, 15, 40, 0.85);
+            --accent: #6366f1;
+            --accent2: #8b5cf6;
+            --accent3: #a78bfa;
+            --gold: #f59e0b;
+            --green: #10b981;
+            --red: #ef4444;
+            --text: #e2e8f0;
+            --text2: #94a3b8;
+            --border: rgba(99, 102, 241, 0.2);
+            --border-hover: rgba(99, 102, 241, 0.5);
+            --radius: 20px;
+            --radius-sm: 12px;
+            --shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Анимированный фон */
+        .bg-animation {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.25;
+            animation: orbFloat linear infinite;
+        }
+
+        .orb-1 {
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, #6366f1, transparent);
+            top: -200px; left: -200px;
+            animation-duration: 20s;
+        }
+
+        .orb-2 {
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, #8b5cf6, transparent);
+            bottom: -150px; right: -150px;
+            animation-duration: 25s;
+            animation-delay: -5s;
+        }
+
+        .orb-3 {
+            width: 350px; height: 350px;
+            background: radial-gradient(circle, #f59e0b, transparent);
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            animation-duration: 18s;
+            animation-delay: -10s;
+        }
+
+        @keyframes orbFloat {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(50px, -30px) scale(1.1); }
+            50% { transform: translate(-30px, 40px) scale(0.9); }
+            75% { transform: translate(-40px, -20px) scale(1.05); }
+        }
+
+        /* Сетка частиц */
+        .particles {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: particleFloat linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes particleFloat {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.1; }
+            100% {
+                transform: translateY(-10vh) scale(1);
+                opacity: 0;
+            }
+        }
+
+        /* Навигация */
+        .navbar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            background: rgba(5, 5, 16, 0.75);
+            backdrop-filter: blur(25px) saturate(180%);
+            -webkit-backdrop-filter: blur(25px) saturate(180%);
+            border-bottom: 1px solid var(--border);
+            padding: 14px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled {
+            background: rgba(5, 5, 16, 0.95);
+            box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--text);
+        }
+
+        .logo-icon {
+            font-size: 30px;
+            animation: logoPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes logoPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 10px 22px;
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            letter-spacing: -0.2px;
+            white-space: nowrap;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            color: white;
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 35px rgba(99, 102, 241, 0.5);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--border-hover);
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        .btn-glass {
+            background: rgba(255,255,255,0.04);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.08);
+            color: var(--text);
+        }
+
+        .btn-glass:hover {
+            background: rgba(255,255,255,0.08);
+            border-color: rgba(255,255,255,0.15);
+        }
+
+        .btn-download {
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: var(--green);
+        }
+
+        .btn-download:hover {
+            background: rgba(16, 185, 129, 0.25);
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.2);
+        }
+
+        .btn-lg {
+            padding: 16px 32px;
+            font-size: 17px;
+            border-radius: 16px;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 120px 24px 80px;
+            position: relative;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(99, 102, 241, 0.12);
+            border: 1px solid rgba(99, 102, 241, 0.25);
+            padding: 8px 18px;
+            border-radius: 25px;
+            font-size: 13px;
+            color: var(--accent3);
+            margin-bottom: 28px;
+            animation: fadeInUp 0.8s;
+            font-weight: 500;
+        }
+
+        .badge-dot {
+            width: 8px; height: 8px;
+            background: var(--green);
+            border-radius: 50%;
+            animation: dotPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes dotPulse {
+            0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5); }
+            50% { opacity: 0.6; transform: scale(1.3); box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 7vw, 76px);
+            font-weight: 900;
+            line-height: 1.08;
+            letter-spacing: -2.5px;
+            margin-bottom: 20px;
+            animation: fadeInUp 0.8s 0.1s both;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 40%, #f59e0b 80%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: clamp(16px, 2vw, 19px);
+            color: var(--text2);
+            max-width: 580px;
+            margin-bottom: 36px;
+            animation: fadeInUp 0.8s 0.2s both;
+            line-height: 1.7;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            justify-content: center;
+            animation: fadeInUp 0.8s 0.3s both;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(35px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Статистика */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            max-width: 700px;
+            width: 100%;
+            margin-top: 60px;
+            animation: fadeInUp 0.8s 0.4s both;
+        }
+
+        .stat-item {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px 16px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: var(--transition);
+        }
+
+        .stat-item:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-3px);
+        }
+
+        .stat-value {
+            font-size: 34px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+            margin-bottom: 6px;
+        }
+
+        .stat-label {
+            color: var(--text2);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 500;
+        }
+
+        /* Секции */
+        .section {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 80px 24px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 56px;
+        }
+
+        .section-title {
+            font-size: clamp(30px, 4.5vw, 42px);
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 14px;
+        }
+
+        .section-subtitle {
+            color: var(--text2);
+            font-size: 17px;
+            max-width: 500px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Сетка возможностей */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .feature-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 36px 30px;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--border-hover);
+            box-shadow: var(--shadow);
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-icon {
+            font-size: 44px;
+            margin-bottom: 18px;
+            display: block;
+        }
+
+        .feature-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: var(--text2);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* Как работает */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+            counter-reset: step;
+        }
+
+        .step-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 36px 28px;
+            position: relative;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: var(--transition);
+        }
+
+        .step-card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-4px);
+        }
+
+        .step-number {
+            width: 44px; height: 44px;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 18px;
+            color: white;
+            margin-bottom: 18px;
+        }
+
+        .step-card h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .step-card p {
+            color: var(--text2);
+            font-size: 14px;
+        }
+
+        /* CTA */
+        .cta {
+            text-align: center;
+            padding: 80px 24px;
+            position: relative;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at center, rgba(99, 102, 241, 0.08), transparent 70%);
+            pointer-events: none;
+        }
+
+        .cta h2 {
+            font-size: clamp(28px, 4vw, 38px);
+            font-weight: 800;
+            margin-bottom: 14px;
+        }
+
+        .cta p {
+            color: var(--text2);
+            margin-bottom: 28px;
+            font-size: 16px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Футер */
+        .footer {
+            border-top: 1px solid var(--border);
+            padding: 28px 24px;
+            text-align: center;
+            color: var(--text2);
+            font-size: 13px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .footer a {
+            color: var(--accent3);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer a:hover {
+            color: var(--text);
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 10px 14px;
+                gap: 8px;
+            }
+
+            .logo {
+                font-size: 17px;
+            }
+
+            .logo-icon {
+                font-size: 24px;
+            }
+
+            .btn {
+                padding: 8px 14px;
+                font-size: 12px;
+            }
+
+            .btn-lg {
+                padding: 14px 24px;
+                font-size: 15px;
+            }
+
+            .nav-links {
+                gap: 4px;
+            }
+
+            .hero {
+                padding: 100px 16px 50px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+                letter-spacing: -1.5px;
+            }
+
+            .hero p {
+                font-size: 15px;
+            }
+
+            .stats-row {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .section {
+                padding: 50px 16px;
+            }
+
+            .features-grid,
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .hero-buttons .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .nav-links .btn-outline {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Фон -->
+    <div class="bg-animation">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <div class="particles" id="particles"></div>
+
+    <!-- Навигация -->
+    <nav class="navbar" id="navbar">
+        <a href="/" class="logo">
+            <span class="logo-icon">🧠</span>
+            AI Network
+        </a>
+        <div class="nav-links">
+            <a href="/download" class="btn btn-glass">💻 Скачать</a>
+            <a href="/login" class="btn btn-outline">Войти</a>
+            <a href="/app" class="btn btn-primary">🚀 Начать</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="badge">
+            <span class="badge-dot"></span>
+            <span>Сеть активна · <strong id="workersOnline">0</strong> воркеров онлайн</span>
+        </div>
+
+        <h1>
+            Твой ПК —<br>
+            <span class="gradient-text">суперсила для AI</span>
+        </h1>
+
+        <p>
+            Добровольная сеть распределённых вычислений. 
+            Помогай научным исследованиям, пока компьютер простаивает. 
+            Прозрачно, безопасно и полностью под твоим контролем.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="/login" class="btn btn-primary btn-lg">
+                🚀 Подключиться к сети
+            </a>
+            <a href="/download" class="btn btn-download btn-lg">
+                💻 Скачать приложение
+            </a>
+        </div>
+
+        <div class="stats-row">
+            <div class="stat-item">
+                <div class="stat-value" id="totalUsers">0</div>
+                <div class="stat-label">Участников</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="totalTasks">0</div>
+                <div class="stat-label">Задач выполнено</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="totalPoints">0</div>
+                <div class="stat-label">Баллов заработано</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Возможности -->
+    <section class="section">
+        <div class="section-header">
+            <h2 class="section-title">Почему AI Network?</h2>
+            <p class="section-subtitle">
+                Мы создали платформу, где каждый участник помогает развитию 
+                искусственного интеллекта безопасно и прозрачно
+            </p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <span class="feature-icon">🔒</span>
+                <h3>Полный контроль</h3>
+                <p>
+                    Вы сами решаете, сколько ресурсов выделить. 
+                    Приостановите или отключитесь в любой момент одним кликом.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <span class="feature-icon">📊</span>
+                <h3>Прозрачность</h3>
+                <p>
+                    Открытый исходный код. Вы всегда видите, 
+                    какие задачи выполняет ваш компьютер и сколько заработано баллов.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <span class="feature-icon">🧠</span>
+                <h3>Помощь науке</h3>
+                <p>
+                    Ваши ресурсы используются для научных вычислений, 
+                    тренировки AI-моделей и исследований по всему миру.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <span class="feature-icon">💰</span>
+                <h3>Вознаграждения</h3>
+                <p>
+                    Зарабатывайте виртуальные баллы за каждую задачу. 
+                    В будущем — программа поощрений для активных участников.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <span class="feature-icon">📰</span>
+                <h3>Свежие новости</h3>
+                <p>
+                    Встроенная лента новостей. Будьте в курсе событий, 
+                    пока ваш компьютер помогает науке.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <span class="feature-icon">💬</span>
+                <h3>AI-ассистент</h3>
+                <p>
+                    Персональный чат с историей. Общайтесь с AI, 
+                    задавайте вопросы и получайте помощь в реальном времени.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Как работает -->
+    <section class="section">
+        <div class="section-header">
+            <h2 class="section-title">Как это работает</h2>
+            <p class="section-subtitle">
+                Три простых шага, чтобы начать помогать науке
+            </p>
+        </div>
+
+        <div class="steps-grid">
+            <div class="step-card">
+                <div class="step-number">1</div>
+                <h3>Войдите через соцсеть</h3>
+                <p>
+                    Авторизуйтесь через Google, Facebook или GitHub. 
+                    Ваши данные в безопасности и не передаются третьим лицам.
+                </p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">2</div>
+                <h3>Настройте нагрузку</h3>
+                <p>
+                    Выберите процент использования CPU. 
+                    Вычисления не мешают вашей работе — только свободные ресурсы.
+                </p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">3</div>
+                <h3>Помогайте науке</h3>
+                <p>
+                    Ваш компьютер автоматически получает задачи. 
+                    Следите за статистикой и зарабатывайте баллы.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <h2>Готовы присоединиться?</h2>
+        <p>Тысячи участников уже помогают науке. Присоединяйтесь!</p>
+        <div class="cta-buttons">
+            <a href="/login" class="btn btn-primary btn-lg">
+                🚀 Подключиться бесплатно
+            </a>
+            <a href="/download" class="btn btn-download btn-lg">
+                💻 Скачать для ПК
+            </a>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <span>© 2024 AI Volunteer Network. Открытый исходный код.</span>
+        <span>
+            <a href="/privacy">Приватность</a> · 
+            <a href="/terms">Условия</a> · 
+            <a href="https://github.com/ai-network" target="_blank" rel="noopener">GitHub</a>
+        </span>
+    </footer>
+
+    <script>
+        // Частицы
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 35; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                p.style.left = Math.random() * 100 + '%';
+                p.style.animationDuration = (Math.random() * 12 + 8) + 's';
+                p.style.animationDelay = Math.random() * 10 + 's';
+                container.appendChild(p);
+            }
+        }
+        createParticles();
+
+        // Скролл шапки
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Статистика
+        async function loadStats() {
+            try {
+                const res = await fetch('/api/stats');
+                const data = await res.json();
+                
+                // Анимация чисел
+                animateNumber('totalUsers', data.totalUsers);
+                animateNumber('totalTasks', data.totalTasks);
+                animateNumber('totalPoints', data.totalPoints);
+                document.getElementById('workersOnline').textContent = data.workersOnline || 0;
+            } catch(e) {
+                console.log('Статистика загрузится позже');
+            }
+        }
+
+        function animateNumber(id, target) {
+            const el = document.getElementById(id);
+            const current = parseInt(el.textContent) || 0;
+            const diff = target - current;
+            const duration = 1500;
+            const start = performance.now();
+
+            function step(ts) {
+                const progress = Math.min((ts - start) / duration, 1);
+                // Ease out
+                const eased = 1 - Math.pow(1 - progress, 3);
+                el.textContent = Math.floor(current + diff * eased).toLocaleString();
+                if (progress < 1) requestAnimationFrame(step);
+            }
+
+            requestAnimationFrame(step);
+        }
+
+        loadStats();
+        setInterval(loadStats, 30000);
+    </script>
+</body>
+</html>

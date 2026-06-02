@@ -1,0 +1,71 @@
+{
+  "name": "ai-volunteer-network-desktop",
+  "version": "2.0.0",
+  "description": "Десктопное приложение AI Volunteer Network",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win portable",
+    "build:mac": "electron-builder --mac",
+    "build:linux": "electron-builder --linux AppImage",
+    "build:all": "electron-builder --win --mac --linux"
+  },
+  "build": {
+    "appId": "network.ai.volunteer",
+    "productName": "AI Volunteer Network",
+    "directories": {
+      "output": "../releases",
+      "buildResources": "icons"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer.html",
+      "icons/**"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "artifactName": "AI-Network-Setup.${ext}",
+      "icon": "icons/icon.ico"
+    },
+    "mac": {
+      "target": ["dmg"],
+      "artifactName": "AI-Network.${ext}",
+      "icon": "icons/icon.icns",
+      "category": "public.app-category.utilities"
+    },
+    "linux": {
+      "target": ["AppImage"],
+      "artifactName": "AI-Network.${ext}",
+      "icon": "icons/icon.png",
+      "category": "Utility"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "AI Network",
+      "installerIcon": "icons/icon.ico",
+      "uninstallerIcon": "icons/icon.ico"
+    },
+    "dmg": {
+      "title": "AI Network",
+      "icon": "icons/icon.icns"
+    }
+  },
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1"
+  },
+  "dependencies": {
+    "electron-store": "^8.1.0",
+    "auto-launch": "^5.0.6",
+    "electron-updater": "^6.1.7"
+  }
+}
