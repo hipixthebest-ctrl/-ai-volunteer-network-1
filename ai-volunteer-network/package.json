@@ -1,29 +1,11 @@
 {
-  "name": "ai-volunteer-network",
-  "version": "2.0.0",
-  "description": "Добровольная сеть распределённых AI-вычислений с авторизацией",
-  "main": "server.js",
+  "name": "ai-network-root",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Root package for Render deployment",
   "scripts": {
-    "start": "node server.js",
-    "dev": "nodemon server.js"
-  },
-  "dependencies": {
-    "express": "^4.18.2",
-    "socket.io": "^4.7.4",
-    "node-fetch": "^2.7.0",
-    "passport": "^0.7.0",
-    "passport-google-oauth20": "^2.0.0",
-    "passport-facebook": "^3.0.0",
-    "passport-github2": "^0.1.12",
-    "express-session": "^1.17.3",
-    "connect-mongo": "^5.1.0",
-    "mongoose": "^8.0.3",
-    "bcryptjs": "^2.4.3",
-    "jsonwebtoken": "^9.0.2",
-    "cookie-parser": "^1.4.6",
-    "cors": "^2.8.5",
-    "dotenv": "^16.3.1",
-    "helmet": "^7.1.0",
-    "compression": "^1.7.4"
+    "start": "cd src && node server.js",
+    "build": "cd src && npm install",
+    "install": "cd src && npm install"
   }
 }
